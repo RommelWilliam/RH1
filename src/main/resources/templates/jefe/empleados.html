@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Gestión de Empleados</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.header{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:5px;
+    margin-bottom:15px;
+}
+
+.btn-agregar{
+    background:#198754;
+}
+
+.btn-volver{
+    background:#6c757d;
+}
+
+.btn-editar{
+    background:#0d6efd;
+    padding:6px 12px;
+}
+
+.btn-eliminar{
+    background:#dc3545;
+    padding:6px 12px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0d6efd;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f8f9fa;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    <h1>Gestión de Empleados</h1>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <a class="btn btn-volver" href="/jefe/home">
+            Volver al Inicio
+        </a>
+
+        <a class="btn btn-agregar" href="/jefe/empleados/nuevo">
+            Agregar Empleado
+        </a>
+
+        <table>
+
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>DUI</th>
+                <th>Puesto</th>
+                <th>Salario</th>
+                <th>Fecha Ingreso</th>
+                <th>Acciones</th>
+            </tr>
+
+            <tr th:each="e : ${empleados}">
+
+                <td th:text="${e.nombre}"></td>
+                <td th:text="${e.apellido}"></td>
+                <td th:text="${e.dui}"></td>
+                <td th:text="${e.puesto}"></td>
+                <td th:text="${e.salario}"></td>
+                <td th:text="${e.fechaIngreso}"></td>
+
+                <td>
+
+                    <a class="btn btn-editar"
+                       th:href="@{/jefe/empleados/editar/{id}(id=${e.id})}">
+                        Editar
+                    </a>
+
+                    <a class="btn btn-eliminar"
+                       th:href="@{/jefe/empleados/eliminar/{id}(id=${e.id})}">
+                        Eliminar
+                    </a>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

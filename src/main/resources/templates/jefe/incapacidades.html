@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Incapacidades</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f6f9;
+            margin:0;
+            padding:30px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.1);
+        }
+
+        h1,h2{
+            color:#2c3e50;
+        }
+
+        input{
+            padding:10px;
+            width:300px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            background:#e67e22;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#ca6b18;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th{
+            background:#e67e22;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        a{
+            text-decoration:none;
+            color:#3498db;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registro de Incapacidades</h1>
+
+    <form action="/jefe/incapacidades/guardar" method="post">
+
+        <label>Nombre del Empleado</label><br>
+        <input type="text" name="nombreEmpleado">
+        <br><br>
+
+        <label>DUI</label><br>
+        <input type="text" name="dui">
+        <br><br>
+
+        <label>Fecha Inicio</label><br>
+        <input type="date" name="fechaInicio">
+        <br><br>
+
+        <label>Fecha Fin</label><br>
+        <input type="date" name="fechaFin">
+        <br><br>
+
+        <button type="submit">
+            Registrar Incapacidad
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Historial de Incapacidades</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Empleado</th>
+            <th>DUI</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+        </tr>
+
+        <tr th:each="i : ${incapacidades}">
+            <td th:text="${i.id}"></td>
+            <td th:text="${i.nombreEmpleado}"></td>
+            <td th:text="${i.dui}"></td>
+            <td th:text="${i.fechaInicio}"></td>
+            <td th:text="${i.fechaFin}"></td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <a href="/jefe/home">
+        ← Volver al Panel
+    </a>
+
+</div>
+
+</body>
+</html>

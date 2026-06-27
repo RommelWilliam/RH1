@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Planilla Salarial</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f6f9;
+            margin:0;
+            padding:30px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.1);
+        }
+
+        h1{
+            color:#2c3e50;
+        }
+
+        input{
+            padding:10px;
+            width:300px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            background:#27ae60;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#219150;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th{
+            background:#27ae60;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        .acciones{
+            margin-top:20px;
+        }
+
+        .btn{
+            background:#3498db;
+            color:white;
+            padding:10px 20px;
+            text-decoration:none;
+            border-radius:5px;
+            margin-right:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Planilla Salarial</h1>
+
+    <form action="/jefe/planilla/guardar" method="post">
+
+        <label>Nombre del Empleado</label><br>
+        <input type="text" name="nombreEmpleado">
+        <br><br>
+
+        <label>DUI</label><br>
+        <input type="text" name="dui">
+        <br><br>
+
+        <label>Salario Base</label><br>
+        <input type="number" step="0.01" name="salarioBase">
+        <br><br>
+
+        <button type="submit">
+            Calcular Planilla
+        </button>
+
+    </form>
+
+    <hr>
+
+    <table>
+
+        <tr>
+            <th>Empleado</th>
+            <th>DUI</th>
+            <th>Salario</th>
+            <th>AFP</th>
+            <th>ISSS</th>
+            <th>Renta</th>
+            <th>Total Desc.</th>
+            <th>Salario Neto</th>
+        </tr>
+
+        <tr th:each="p : ${planillas}">
+            <td th:text="${p.nombreEmpleado}"></td>
+            <td th:text="${p.dui}"></td>
+            <td th:text="${p.salarioBase}"></td>
+            <td th:text="${p.afp}"></td>
+            <td th:text="${p.isss}"></td>
+            <td th:text="${p.renta}"></td>
+            <td th:text="${p.totalDescuentos}"></td>
+            <td th:text="${p.salarioNeto}"></td>
+        </tr>
+
+    </table>
+
+    <div class="acciones">
+
+        <a href="/jefe/home" class="btn">
+            Volver
+        </a>
+
+        <a href="/jefe/planilla/pdf" class="btn">
+            Descargar PDF
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
